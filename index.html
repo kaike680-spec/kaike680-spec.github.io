@@ -1,99 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agendar horário — Agenda Confirmada</title>
-<style>
-  html, body { margin: 0; padding: 0; height: 100%; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f6fbf8; }
-  #quadro { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
-  #abrindo { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #14532d; background: #f6fbf8; z-index: 2; text-align: center; padding: 24px; }
-  #abrindo .titulo { font-size: 20px; font-weight: 700; }
-  #abrindo .sub { font-size: 15px; color: #3f6212; }
-  #erro { display: none; position: fixed; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #14532d; background: #f6fbf8; z-index: 3; text-align: center; padding: 24px; }
-  #erro a { color: #0e7490; font-weight: 600; }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda Confirmada</title>
+<meta http-equiv="refresh" content="0; url=https://muse.ai/s/agenda-confirmada-comercial-qxu7bywfxixzxri/vpt7iUG_CXcWI--5_7fPAa9p-mMJJnaE2t_PkYoBOLk">
+<script>location.replace("https://muse.ai/s/agenda-confirmada-comercial-qxu7bywfxixzxri/vpt7iUG_CXcWI--5_7fPAa9p-mMJJnaE2t_PkYoBOLk");</script>
+<style>body{font-family:system-ui,sans-serif;background:#0D1B2A;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;padding:24px}</style>
 </head>
 <body>
-<div id="abrindo">
-  <div class="titulo">Agenda Confirmada</div>
-  <div class="sub" id="abrindo-sub">Abrindo a página de agendamento…</div>
-</div>
-
-<iframe id="quadro" title="Página de agendamento"
-  src="https://muse.ai/s/agenda-confirmada-comercial-qxu7bywfxixzxri/vpt7iUG_CXcWI--5_7fPAa9p-mMJJnaE2t_PkYoBOLk"
-  allow="clipboard-write"></iframe>
-
-<div id="erro">
-  <div class="titulo" style="font-size:19px;font-weight:700;" id="erro-titulo">Não consegui abrir a página de agendamento.</div>
-  <div>Confira o link com quem te mandou — pode faltar um pedaço dele.</div>
-</div>
-
-<script>
-(function () {
-  // Esta ponte entrega DUAS coisas ao app, conforme o caminho:
-  // 1) /agendar/<codigo>          -> { type: 'ac-booking', slug: codigo }
-  // 2) /redefinir-senha/<token>   -> { type: 'ac-reset', token: token }
-  // O código de agendamento também pode vir por ?p=<codigo> ou #<codigo>.
-  function alvoDaUrl() {
-    var partes = window.location.pathname.split('/').filter(Boolean);
-    var i = partes.indexOf('redefinir-senha');
-    if (i >= 0 && partes[i + 1]) {
-      return { tipo: 'ac-reset', valor: decodeURIComponent(partes[i + 1]) };
-    }
-    var j = partes.indexOf('agendar');
-    if (j >= 0 && partes[j + 1]) {
-      return { tipo: 'ac-booking', valor: decodeURIComponent(partes[j + 1]) };
-    }
-    var q = new URLSearchParams(window.location.search);
-    if (q.get('p')) return { tipo: 'ac-booking', valor: q.get('p') };
-    if (window.location.hash && window.location.hash.length > 1) {
-      return { tipo: 'ac-booking', valor: decodeURIComponent(window.location.hash.slice(1)) };
-    }
-    return null;
-  }
-
-  var alvo = alvoDaUrl();
-  var quadro = document.getElementById('quadro');
-  var abrindo = document.getElementById('abrindo');
-
-  if (!alvo) {
-    abrindo.style.display = 'none';
-    document.getElementById('erro').style.display = 'flex';
-    return;
-  }
-
-  if (alvo.tipo === 'ac-reset') {
-    document.getElementById('abrindo-sub').textContent = 'Abrindo a página de nova senha…';
-    document.getElementById('erro-titulo').textContent = 'Não consegui abrir a página de nova senha.';
-    document.title = 'Nova senha — Agenda Confirmada';
-  }
-
-  var ORIGEM_APP = 'https://qxu7bywfxixzxri.cf.metaaiusercontent.com';
-
-  function entregar() {
-    try {
-      // A página do Muse embrulha o app num iframe interno: a entrega é pra janela neta (o app).
-      var embrulho = quadro.contentWindow;
-      var app = embrulho && embrulho.frames && embrulho.frames[0];
-      if (!app) return;
-      if (alvo.tipo === 'ac-reset') app.postMessage({ type: 'ac-reset', token: alvo.valor }, ORIGEM_APP);
-      else app.postMessage({ type: 'ac-booking', slug: alvo.valor }, ORIGEM_APP);
-    } catch (e) { /* tenta de novo no próximo ciclo */ }
-  }
-
-  quadro.addEventListener('load', function () {
-    entregar();
-    // O app pode demorar a ficar pronto: repete a entrega por alguns segundos (é idempotente).
-    var tentativas = 0;
-    var timer = setInterval(function () {
-      tentativas++;
-      entregar();
-      if (tentativas >= 20) clearInterval(timer);
-    }, 500);
-    setTimeout(function () { abrindo.style.display = 'none'; }, 1200);
-  });
-})();
-</script>
+<p>Abrindo o Agenda Confirmada…</p>
 </body>
 </html>
